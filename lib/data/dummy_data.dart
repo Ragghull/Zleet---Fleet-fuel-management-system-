@@ -1,0 +1,191 @@
+import '../models/fleet_models.dart';
+
+class DummyData {
+  static const vehicles = [
+    Vehicle(
+      id: 'v1',
+      number: 'TN 09 BF 4821',
+      driver: Driver(
+        name: 'Raghul S',
+        phone: '+91 98402 11890',
+        rating: 4.8,
+        license: 'TN-DRV-89321',
+      ),
+      fuelLevel: 82,
+      speed: 68,
+      status: VehicleStatus.running,
+      location: 'OMR, Chennai',
+      lastService: '12 Apr 2026',
+      vehicleType: 'Tata Ace EV',
+      efficiency: 13.8,
+    ),
+    Vehicle(
+      id: 'v2',
+      number: 'KA 05 MR 1198',
+      driver: Driver(
+        name: 'Meera Singh',
+        phone: '+91 99861 44210',
+        rating: 4.6,
+        license: 'KA-DRV-77210',
+      ),
+      fuelLevel: 34,
+      speed: 0,
+      status: VehicleStatus.stopped,
+      location: 'Electronic City, Bengaluru',
+      lastService: '02 May 2026',
+      vehicleType: 'Ashok Leyland Dost',
+      efficiency: 10.4,
+    ),
+    Vehicle(
+      id: 'v3',
+      number: 'MH 12 QP 7440',
+      driver: Driver(
+        name: 'Rohit Desai',
+        phone: '+91 97654 00776',
+        rating: 4.9,
+        license: 'MH-DRV-44109',
+      ),
+      fuelLevel: 58,
+      speed: 42,
+      status: VehicleStatus.running,
+      location: 'Pune Ring Road',
+      lastService: '20 Apr 2026',
+      vehicleType: 'Eicher Pro 2059',
+      efficiency: 8.9,
+    ),
+    Vehicle(
+      id: 'v4',
+      number: 'DL 01 CT 9067',
+      driver: Driver(
+        name: 'Kabir Arora',
+        phone: '+91 98112 90345',
+        rating: 4.4,
+        license: 'DL-DRV-22180',
+      ),
+      fuelLevel: 21,
+      speed: 12,
+      status: VehicleStatus.idle,
+      location: 'Dwarka Sector 21',
+      lastService: '18 Mar 2026',
+      vehicleType: 'Mahindra Blazo',
+      efficiency: 6.7,
+    ),
+    Vehicle(
+      id: 'v5',
+      number: 'GJ 18 AX 5501',
+      driver: Driver(
+        name: 'Nisha Patel',
+        phone: '+91 97240 33219',
+        rating: 4.7,
+        license: 'GJ-DRV-66514',
+      ),
+      fuelLevel: 76,
+      speed: 74,
+      status: VehicleStatus.running,
+      location: 'SG Highway, Ahmedabad',
+      lastService: '27 Apr 2026',
+      vehicleType: 'BharatBenz 1217C',
+      efficiency: 7.8,
+    ),
+    Vehicle(
+      id: 'v6',
+      number: 'TS 08 GP 3104',
+      driver: Driver(
+        name: 'Vikram Rao',
+        phone: '+91 90001 77042',
+        rating: 4.3,
+        license: 'TS-DRV-19388',
+      ),
+      fuelLevel: 47,
+      speed: 0,
+      status: VehicleStatus.stopped,
+      location: 'Madhapur, Hyderabad',
+      lastService: '05 May 2026',
+      vehicleType: 'Force Traveller',
+      efficiency: 11.2,
+    ),
+  ];
+
+  static final fuelLogs = [
+    FuelLog(
+      vehicleId: 'v1',
+      vehicleNumber: 'TN 09 BF 4821',
+      amount: 48,
+      cost: 4860,
+      date: DateTime(2026, 5, 7, 9, 20),
+      station: 'Shell OMR',
+      notes: 'Morning top-up',
+    ),
+    FuelLog(
+      vehicleId: 'v3',
+      vehicleNumber: 'MH 12 QP 7440',
+      amount: 72,
+      cost: 7416,
+      date: DateTime(2026, 5, 6, 18, 10),
+      station: 'HPCL Pune',
+      notes: 'Route refill',
+    ),
+    FuelLog(
+      vehicleId: 'v5',
+      vehicleNumber: 'GJ 18 AX 5501',
+      amount: 88,
+      cost: 9064,
+      date: DateTime(2026, 5, 6, 14, 45),
+      station: 'IOCL SG Highway',
+      notes: 'Long haul',
+    ),
+    FuelLog(
+      vehicleId: 'v2',
+      vehicleNumber: 'KA 05 MR 1198',
+      amount: 36,
+      cost: 3708,
+      date: DateTime(2026, 5, 5, 11, 5),
+      station: 'BPCL E-City',
+      notes: 'Low fuel refill',
+    ),
+    FuelLog(
+      vehicleId: 'v4',
+      vehicleNumber: 'DL 01 CT 9067',
+      amount: 110,
+      cost: 11440,
+      date: DateTime(2026, 5, 4, 21, 30),
+      station: 'Reliance Dwarka',
+      notes: 'Full tank',
+    ),
+  ];
+
+  static final alerts = [
+    FleetAlert(
+      vehicleNumber: 'DL 01 CT 9067',
+      title: 'Abnormal idle burn',
+      message: 'Fuel dropped 9% while speed stayed under 15 km/h.',
+      severity: AlertSeverity.critical,
+      timestamp: DateTime(2026, 5, 7, 10, 40),
+    ),
+    FleetAlert(
+      vehicleNumber: 'KA 05 MR 1198',
+      title: 'Low fuel threshold',
+      message: 'Fuel level is below operational reserve.',
+      severity: AlertSeverity.high,
+      timestamp: DateTime(2026, 5, 7, 9, 12),
+    ),
+    FleetAlert(
+      vehicleNumber: 'TN 09 BF 4821',
+      title: 'Route deviation',
+      message: 'Vehicle moved 4.2 km away from assigned route.',
+      severity: AlertSeverity.medium,
+      timestamp: DateTime(2026, 5, 6, 19, 25),
+    ),
+    FleetAlert(
+      vehicleNumber: 'TS 08 GP 3104',
+      title: 'Service reminder',
+      message: 'Preventive service is due within 320 km.',
+      severity: AlertSeverity.low,
+      timestamp: DateTime(2026, 5, 6, 8, 5),
+    ),
+  ];
+
+  static const weeklyFuel = [110.0, 132.0, 98.0, 148.0, 176.0, 142.0, 190.0];
+  static const monthlyFuel = [2150.0, 2380.0, 2260.0, 2610.0, 2840.0, 3010.0];
+  static const vehicleFuel = [520.0, 380.0, 610.0, 450.0, 700.0, 410.0];
+}
